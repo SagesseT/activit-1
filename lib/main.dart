@@ -10,7 +10,7 @@ class MonAppli extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      title: 'Magazine',
+      title: 'Magasine',
       debugShowCheckedModeBanner: false,
       home: PageAccueil(),
     );
@@ -24,67 +24,153 @@ class PageAccueil extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Magazine Infos"),
+        backgroundColor: Colors.pink,
+        title: const Text("Magasine Infos"),
         centerTitle: true,
-        backgroundColor: Colors.blueAccent,
         leading: IconButton(
           icon: const Icon(Icons.menu),
-          onPressed: () {
-            // Action future pour menu
-          },
+          onPressed: () {},
         ),
         actions: [
           IconButton(
             icon: const Icon(Icons.search),
-            onPressed: () {
-              // Action future pour recherche
-            },
+            onPressed: () {},
           ),
         ],
       ),
-      body: const Center(
+      body: const SingleChildScrollView(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center, // centre verticalement
           children: [
-            Text(
-              'Bonjour à tous',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 24,
-                color: Color.fromARGB(255, 159, 24, 24),
-                fontWeight: FontWeight.bold,
-                fontStyle: FontStyle.italic,
-              ),
-            ),
-            SizedBox(height: 20), // espace entre texte et image
             Image(
-              image: AssetImage('assets/ima.jpeg'),
-              width: 500.0,
-              height: 300.0,
-              fit: BoxFit.cover,
+              image: AssetImage("assets/ima.jpeg"),
             ),
-            Text(
-              'Je vous presentes mon premiere application avec Flutter',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 24,
-                color: Color.fromARGB(255, 6, 0, 11),
-                fontWeight: FontWeight.bold,
-                fontStyle: FontStyle.italic,
-              ),
-            ),
+            PartieTitre(),
+            PartieTexte(),
+            PartieIcone(),
+            PartieRubrique(),
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: Colors.blueAccent,
-        onPressed: () {
-          // Message lors du clic
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text("Tu as cliqué dessus")),
-          );
-        },
-        child: const Text("Click"),
+    );
+  }
+}
+
+class PartieTitre extends StatelessWidget {
+  const PartieTitre({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      child: const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Bienvenue au Magasine Infos",
+            style: TextStyle(fontSize: 25, fontWeight: FontWeight.w800),
+          ),
+          SizedBox(height: 10),
+          Text(
+            "Votre magasine numérique, votre source d'information",
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class PartieTexte extends StatelessWidget {
+  const PartieTexte({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: const Text(
+        "Magasine Infos est plus qu'un simple magasine d'information. d'informations. C'est votre passerelle vers le monde, une source inestimable de connaissances et d'actualités.  soigneusement sélectionnées pour vous éclairer sur les enjeux mondiaux, la culture, la science, et voir même la divertissement (le jeux vidéo).",
+        style: TextStyle(fontSize: 16),
+      ),
+    );
+  }
+}
+
+class PartieIcone extends StatelessWidget {
+  const PartieIcone({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          Column(
+            children: [
+              const Icon(Icons.phone, color: Colors.pink),
+              const SizedBox(height: 5),
+              Text(
+                "Tél".toUpperCase(),
+                style: const TextStyle(color: Colors.pink),
+              ),
+            ],
+          ),
+          Column(
+            children: [
+              const Icon(Icons.mail, color: Colors.pink),
+              const SizedBox(height: 5),
+              Text(
+                "Mail".toUpperCase(),
+                style: const TextStyle(color: Colors.pink),
+              ),
+            ],
+          ),
+          Column(
+            children: [
+              const Icon(Icons.share, color: Colors.pink),
+              const SizedBox(height: 5),
+              Text(
+                "Partage".toUpperCase(),
+                style: const TextStyle(color: Colors.pink),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class PartieRubrique extends StatelessWidget {
+  const PartieRubrique({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: const Image(
+              image: AssetImage("assets/30.jpg"),
+              width: 100,
+              height: 100,
+              fit: BoxFit.cover,
+            ),
+          ),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: const Image(
+              image: AssetImage("assets/35.gif"),
+              width: 100,
+              height: 100,
+              fit: BoxFit.cover,
+            ),
+          ),
+        ],
       ),
     );
   }
